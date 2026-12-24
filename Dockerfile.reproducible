@@ -1,0 +1,16 @@
+# Pinned reproducible build environment for DefiSpace tss-wasm
+FROM rust:1.94.1-bookworm
+
+RUN rustup target add wasm32-unknown-unknown && \
+    cargo install wasm-bindgen-cli --version 0.2.129 --locked
+
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY browser ./browser
+COPY scripts ./scripts
+
+RUN chmod +x /src/scripts/build-reproducible-wasm.sh && \
+    /src/scripts/build-reproducible-wasm.sh /build-out
+
+CMD ["sh", "-c", "cp -f /build-out/* /out/ && ls -lh /out/ && sha256sum /out/tss_rust_bg.wasm /out/wasm-worker.js /out/tss-key-crypto.js"]

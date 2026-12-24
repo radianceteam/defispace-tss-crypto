@@ -1,0 +1,7 @@
+# Deployed live artifacts on https://escrow.defispace.com (v0.2.0)
+6dc6ee54df29b6b35960a53afc47adc214873ee577ca28189216914a428d019c  tss_rust_bg.wasm
+f6e1ef3450ccd3c43667480434587e24f21963c6c8f24311e9471246d7fc9332  wasm-worker.js
+13038fcec092cd44e7c5ec0f1df5c33924bf0eaa6a3fb6c4a535486b35ac8e6e  tss-key-crypto.js
+
+# Standalone path-remapped output (./scripts/build-reproducible-wasm.sh)
+f7cba75bac898509080789b27b304ee0571897f727141fcae4ba2f023245e588  dist-wasm/tss_rust_bg.wasm

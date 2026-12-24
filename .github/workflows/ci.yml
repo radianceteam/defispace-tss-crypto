@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust-test-and-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.94.1
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test Workspace (Release)
+        run: cargo test --workspace --release
+      - name: Build WASM Target
+        run: RUSTFLAGS="-C target-feature=+simd128" cargo build -p tss-wasm --target wasm32-unknown-unknown --release
+      - name: Syntax Check Browser Crypto JS
+        run: node --check browser/tss-key-crypto.js && node --check crates/tss-wasm/js/wasm-worker.js
