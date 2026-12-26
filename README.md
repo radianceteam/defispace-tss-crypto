@@ -81,6 +81,15 @@ Reference checksums (release `v0.2.0`):
 
 ---
 
+## Production Deployment & Machine-Readable Docs
+
+- **Live App & Deal Guides:** [DefiSpace Escrow](https://escrow.defispace.com/) (8 languages, zero KYC)
+- **LLM Index:** [`llms.txt`](https://escrow.defispace.com/llms.txt) · [`llms-full.txt`](https://escrow.defispace.com/llms-full.txt)
+- **Agent API Docs:** [`agent-api.md`](https://escrow.defispace.com/agent-api.md) · [OpenAPI 3.1.0](https://api.escrow.defispace.com/api/openapi.json)
+- **Privacy Policy:** [Zero-KYC Privacy Policy](https://escrow.defispace.com/privacy)
+
+---
+
 ## Security & Disclosure
 
 See [`SECURITY.md`](SECURITY.md) for our vulnerability disclosure policy and security contact (`info@radianceteam.com`).
